@@ -212,6 +212,7 @@ func (g *gui) closeWin() error {
 		return ebiten.Termination
 	}
 	ebiten.SetWindowVisible(false)
+	yield()
 	g.hidden.Store(true)
 	g.quit, g.wasFocused, g.help, g.menu, g.drag, g.search, g.pending = false, false, false, false, "", search{}, ""
 	g.listMenu = false

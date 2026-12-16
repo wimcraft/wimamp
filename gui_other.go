@@ -11,6 +11,7 @@ import (
 
 func accessory() {}
 func activate()  {}
+func yield()     {}
 
 // zenity's dialogs block their goroutine: run them off the UI thread.
 const dialogsInProcess = false

@@ -17,6 +17,7 @@ func accessory() { nsApp().Send(objc.RegisterName("setActivationPolicy:"), 1) }
 // but no window is key, so the window is made key too.
 func activate() {
 	app := nsApp()
+	app.Send(sel("unhide:"), 0) // undo yield()
 	app.Send(sel("activateIgnoringOtherApps:"), true)
 	ws := app.Send(sel("windows"))
 	panel := objc.ID(objc.GetClass("NSPanel"))
@@ -28,6 +29,10 @@ func activate() {
 		}
 	}
 }
+
+// yield gives focus back to the app that had it before the window showed. Hiding the window alone
+// leaves wimamp the active app with no window, so tiling WMs still show it focused and keys go nowhere.
+func yield() { nsApp().Send(sel("hide:"), 0) }
 
 // File dialogs run in this process as NSOpenPanel / NSSavePanel. zenity runs them in a separate osascript
 // process, which doesn't always get keyboard focus and hands focus to another app when it closes,
