@@ -8,7 +8,7 @@ require (
 	github.com/charmbracelet/x/ansi v0.10.1
 	github.com/dhowden/tag v0.0.0-20240417053706-3d75831295e8
 	github.com/ebitengine/purego v0.11.3
-	github.com/hajimehoshi/ebiten/v2 v2.10.6
+	github.com/hajimehoshi/ebiten/v2 v2.10.7
 	github.com/ncruces/zenity v0.10.15
 	golang.org/x/image v0.45.0
 	golang.org/x/sys v0.50.0
